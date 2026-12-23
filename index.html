@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackjack Coaching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Yellowtail&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/blackjack.css">
+<link rel="icon" href="assets/logo.png">
+</head>
+<body>
+<div id="log"></div>
+<div id="handCounter" class="hidden"><span>Manche</span><b>0</b></div>
+<header id="topbar">
+  <div class="brand">♠ Blackjack Coaching</div>
+  <div id="handinfo">Blackjack · 6 jeux · payé 3 pour 2</div>
+  <div class="spacer"></div>
+  <button id="autoBtn" class="btn-ghost" title="Les joueurs jouent seuls, toi compris, avec la stratégie parfaite (cliquer à nouveau pour reprendre la main)">Jeu automatique</button>
+  <button id="endBtn" class="btn-ghost end" title="Terminer la partie et voir le bilan">Terminer la partie</button>
+  <div class="audio-ctrl">
+    <span id="trackName" title="Morceau en cours"></span>
+    <button id="nextTrackBtn" class="btn-ghost" title="Morceau suivant (N)">Suivant</button>
+    <button id="musicBtn" class="btn-ghost" title="Musique (M)">Musique : ON</button>
+    <input id="vol" type="range" min="0" max="1" step="0.01" value="0.55" title="Volume">
+  </div>
+</header>
+
+<div id="stageWrap">
+  <div id="stage">
+    <!-- Décor club de jazz années 60 -->
+    <!-- Lounge art déco années 60 : suspensions, néon, disques d'or, gramophone -->
+    <div class="decor" aria-hidden="true">
+      <div class="pendant p1"><i class="cord"></i><i class="shade"></i><i class="beam"></i></div>
+      <div class="pendant p2"><i class="cord"></i><i class="shade"></i><i class="beam"></i></div>
+      <div class="neon2"><div class="n2-main"><span class="star">✦</span>Lounge 21</div><div class="n2-sub">PIANO-BAR · BLACKJACK</div></div>
+      <div class="records">
+        <div class="frame f1"><i class="vinyl" style="--l:#e2435c"></i></div>
+        <div class="frame f2"><i class="vinyl" style="--l:#3fb8b0"></i></div>
+        <div class="plaque">Disques d'or</div>
+      </div>
+      <svg class="gramo" viewBox="0 0 160 230">
+        <defs>
+          <linearGradient id="brass" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffe28a"/><stop offset=".45" stop-color="#d9a332"/><stop offset="1" stop-color="#7a5512"/></linearGradient>
+          <radialGradient id="hornIn" cx=".55" cy=".55" r=".6"><stop offset="0" stop-color="#3a2408"/><stop offset=".7" stop-color="#8a5d16"/><stop offset="1" stop-color="#e8b64a"/></radialGradient>
+          <linearGradient id="gWood" x1="0" x2="1"><stop offset="0" stop-color="#8a4220"/><stop offset=".5" stop-color="#a8582a"/><stop offset="1" stop-color="#5a260c"/></linearGradient>
+        </defs>
+        <path d="M100 150 C102 132 106 120 104 106" stroke="url(#brass)" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M100 110 C90 86 64 66 46 54 L136 18 C132 44 120 82 110 106 Z" fill="url(#brass)"/>
+        <path d="M104 106 C96 84 80 64 70 46 M106 104 C110 80 116 56 112 30" stroke="#7a5512" stroke-opacity=".45" stroke-width="1.5" fill="none"/>
+        <ellipse cx="91" cy="36" rx="50" ry="22" transform="rotate(-22 91 36)" fill="url(#hornIn)" stroke="url(#brass)" stroke-width="4"/>
+        <ellipse cx="72" cy="158" rx="50" ry="9" fill="#151515"/>
+        <ellipse cx="72" cy="157" rx="40" ry="6.5" fill="none" stroke="#3a3a3a"/>
+        <ellipse cx="72" cy="157" rx="10" ry="2.4" fill="#e2435c"/>
+        <rect x="18" y="160" width="112" height="48" rx="7" fill="url(#gWood)" stroke="#2a1006" stroke-width="2"/>
+        <rect x="26" y="168" width="96" height="32" rx="4" fill="none" stroke="#e8b64a" stroke-width="1.6" stroke-opacity=".8"/>
+        <circle cx="134" cy="184" r="4" fill="url(#brass)"/><path d="M138 184 h10 v-8" stroke="url(#brass)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="24" y="206" width="12" height="10" rx="2" fill="#3a1808"/><rect x="112" y="206" width="12" height="10" rx="2" fill="#3a1808"/>
+      </svg>
+      <div class="motes"></div>
+      <div class="haze"></div>
+    </div>
+    <div class="table-shadow"></div>
+    <div class="table">
+      <div class="rail-stitch"></div>
+      <div class="trim">
+        <div class="felt">
+          <div class="felt-line"></div>
+          <svg class="felt-arc" viewBox="0 0 800 300" aria-hidden="true">
+            <path id="arc1" d="M110 70 Q400 250 690 70" fill="none"/>
+            <path id="arc2" d="M150 104 Q400 258 650 104" fill="none"/>
+            <text class="arc-big"><textPath href="#arc1" startOffset="50%" text-anchor="middle">♠ BLACKJACK PAYÉ 3 POUR 2 ♠</textPath></text>
+            <text class="arc-small"><textPath href="#arc2" startOffset="50%" text-anchor="middle">Le croupier tire jusqu'à 16 et reste sur tous les 17 · Assurance payée 2 pour 1</textPath></text>
+          </svg>
+          <div class="light"></div>
+        </div>
+      </div>
+    </div>
+    <div class="shoe" title="Sabot (6 jeux)"></div>
+    <div class="discard" title="Défausse"><div id="discardPile"></div></div>
+    <div class="rack" title="Rack du croupier"></div>
+    <div class="candle" style="left:176px;top:330px"><i></i></div>
+    <div class="martini" style="left:1150px;top:420px"></div>
+
+    <div id="croupier">
+      <div id="croupierArt"></div>
+      <div class="croupier-name">Croupier</div>
+      <div id="bubble"></div>
+    </div>
+    <div id="dealer"><div id="dealerTot" class="htot"></div><div id="dealerCards" class="hcards"></div></div>
+    <div id="countBox" class="hidden"></div>
+
+    <div id="betbar" class="hidden">
+      <div class="bb-top"><span>Ta mise</span><b id="betVal">0</b></div>
+      <div id="betInfo"></div>
+      <div id="betChips"></div>
+      <div class="bb-row">
+        <button id="btnClear" class="mini-btn" title="Effacer (Retour arrière)">Effacer</button>
+        <button id="btnHalf" class="mini-btn">÷ 2</button>
+        <button id="btnDoubleBet" class="mini-btn">× 2</button>
+      </div>
+      <button id="btnDeal" class="act deal">Distribuer <kbd>Espace</kbd></button>
+    </div>
+
+    <div id="insbar" class="hidden">
+      <div id="insInfo"></div>
+      <div class="ab-main">
+        <button id="btnInsYes" class="act raise">Oui <kbd>O</kbd></button>
+        <button id="btnInsNo" class="act call">Non <kbd>X</kbd></button>
+      </div>
+    </div>
+
+    <div id="actionbar" class="hidden">
+      <div id="abInfo"></div>
+      <div class="ab-main">
+        <button id="btnHit" class="act call">Tirer <kbd>T</kbd></button>
+        <button id="btnStand" class="act fold">Rester <kbd>R</kbd></button>
+      </div>
+      <div class="ab-main">
+        <button id="btnDouble" class="act raise">Doubler <kbd>D</kbd></button>
+        <button id="btnSplit" class="act split">Séparer <kbd>S</kbd></button>
+        <button id="btnSurrender" class="act surr">Abandonner <kbd>A</kbd></button>
+      </div>
+      <div class="ab-hint"><button id="btnHint" class="mini-btn hidden">Conseil <kbd>C</kbd></button><span id="hintTxt"></span></div>
+    </div>
+    <button id="btnNext" class="hidden">Manche suivante ▶</button>
+  </div>
+</div>
+
+<div id="tally" title="Tes décisions depuis le début de la partie">
+  <div class="t good"><i>✔</i><b>0</b><span>Bonnes</span></div>
+  <div class="t ok"><i>≈</i><b>0</b><span>Imprécisions</span></div>
+  <div class="t mistake"><i>✖</i><b>0</b><span>Erreurs</span></div>
+  <div class="t blunder"><i>‼</i><b>0</b><span>Grosses erreurs</span></div>
+</div>
+<button id="coachBtn" title="Ouvrir le coach (Tab)"><span>Coach</span><b id="badge" class="hidden">0</b></button>
+<div id="toast"></div>
+
+<aside id="coachPanel">
+  <div class="cp-head">
+    <div>
+      <div class="cp-title">Ton coach</div>
+      <div id="cpStats">Aucune manche analysée</div>
+    </div>
+    <button id="cpClose" class="btn-ghost" title="Fermer">✕</button>
+  </div>
+  <div id="cpMsgs">
+    <div class="msg coach intro">Salut ! Je regarde chacune de tes décisions : ta mise, l'assurance, et chaque fois que tu tires, restes, doubles, sépares ou abandonnes. À la fin de chaque manche, je te dis ce qui était bien, ce qui ne l'était pas, combien ça coûte en moyenne, et ce que tu aurais dû faire.</div>
+  </div>
+  <div class="cp-legend"><span class="v good">✔ Bon</span><span class="v ok">≈ Imprécision</span><span class="v mistake">✖ Erreur</span><span class="v blunder">‼ Grosse erreur</span></div>
+</aside>
+
+<div id="intro" class="modal">
+  <div class="modal-card">
+    <img class="logo" src="assets/logo.webp" alt="Blackjack Coaching">
+    <p class="sub">Sabot de 6 jeux · blackjack payé 3 pour 2 · le croupier reste sur 17 · double après séparation · abandon · bankroll de <span id="introStack">500</span></p>
+    <div class="levels" id="levels" role="radiogroup" aria-label="Difficulté">
+      <button data-level="easy"><b>Facile</b><span>Stratégie de base, bouton Conseil</span><i>200 jetons</i></button>
+      <button data-level="normal"><b>Normal</b><span>Stratégie de base complète, sans aide</span><i>500 jetons</i></button>
+      <button data-level="hard"><b>Difficile</b><span>Comptage Hi-Lo affiché : déviations et mises</span><i>1 000 jetons</i></button>
+      <button data-level="extreme"><b>Extrême</b><span>Compte de tête, rien d'affiché</span><i>2 000 jetons</i></button>
+    </div>
+    <div class="np-label">Joueurs à la table (toi compris)</div>
+    <div class="levels nplayers" id="nplayers" role="radiogroup" aria-label="Nombre de joueurs">
+      <button data-n="1"><b>1</b><span>Seul</span></button>
+      <button data-n="2"><b>2</b><span>+1 joueur</span></button>
+      <button data-n="3"><b>3</b><span>+2 joueurs</span></button>
+      <button data-n="4"><b>4</b><span>+3 joueurs</span></button>
+    </div>
+    <div class="opps" id="introOpps"></div>
+    <p class="hint">À la fin de chaque manche, le coach analyse tes décisions (bouton Coach en bas à gauche).<br>Raccourcis : <kbd>T</kbd> tirer · <kbd>R</kbd> rester · <kbd>D</kbd> doubler · <kbd>S</kbd> séparer · <kbd>A</kbd> abandonner · <kbd>O</kbd>/<kbd>X</kbd> assurance · <kbd>1-4</kbd> jetons · <kbd>Espace</kbd> distribuer / manche suivante · <kbd>Tab</kbd> coach · <kbd>M</kbd> musique · <kbd>N</kbd> morceau suivant</p>
+    <button id="startBtn" class="big">S'asseoir à la table</button>
+  </div>
+</div>
+<div id="recapModal" class="modal hidden">
+  <div class="modal-card recap">
+    <div id="recapBody"></div>
+    <div class="rc-actions">
+      <button id="recapResume" class="big alt">Reprendre la partie</button>
+      <button id="recapNew" class="big">Nouvelle partie</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/bj.js"></script>
+<script src="js/people.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/coach.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

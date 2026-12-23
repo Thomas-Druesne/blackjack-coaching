@@ -1,0 +1,299 @@
+/* Blackjack : surcouche de style.css (repris de Poker Coaching). Table en demi-lune, sièges en arc, mains et jetons. */
+
+/* Table en demi-lune : bord droit côté croupier, arrondi côté joueurs */
+.table-shadow { left: 190px; top: 130px; width: 900px; height: 470px; border-radius: 40px 40px 450px 450px / 40px 40px 420px 420px; }
+.table { left: 170px; top: 104px; width: 940px; height: 500px; border-radius: 44px 44px 470px 470px / 44px 44px 450px 450px; }
+.trim { border-radius: 22px 22px 450px 450px / 22px 22px 430px 430px; }
+.felt { border-radius: 16px 16px 444px 444px / 16px 16px 424px 424px; }
+.felt-line { inset: auto 70px 46px; height: 210px; border-radius: 0 0 400px 400px / 0 0 210px 210px; border-top: 0 !important; }
+.felt-arc { position: absolute; left: 50%; top: 120px; width: 800px; height: 300px; transform: translateX(-50%); pointer-events: none; }
+.felt-arc text { fill: #f2c94c38; font-family: Georgia, serif; }
+.arc-big { font-size: 26px; letter-spacing: 6px; font-weight: 700; }
+.arc-small { font-size: 13px; letter-spacing: 2px; }
+
+#croupier { top: 66px; }
+/* Bulle du croupier : à sa droite, pour ne pas cacher ses cartes */
+#bubble { top: 52px !important; left: calc(100% + 4px) !important; transform: scale(.9) !important; transform-origin: left center; z-index: 30; }
+#bubble.show { transform: scale(1) !important; }
+#bubble::before { left: -6px !important; top: 50% !important; margin: -6px 0 0 !important; border: 6px solid transparent !important; border-left: 0 !important; border-right-color: #14161c !important; }
+.croupier-name { display: none; }
+.rack { top: 112px; z-index: 1; }
+.shoe { left: 1004px; top: 168px; transform: rotate(-16deg); z-index: 2; }
+.discard { left: 236px; top: 170px; transform: rotate(12deg); z-index: 2; overflow: visible; }
+.discard::after { display: none; }
+#discardPile { position: absolute; left: 6px; right: 6px; bottom: 6px; height: 4px; border-radius: 3px; background: repeating-linear-gradient(#8b1a2b 0 2px, #f5efe0 2px 3px); transition: height .4s; }
+
+/* Croupier : ses cartes */
+#dealer { position: absolute; left: 640px; top: 212px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; z-index: 4; }
+
+/* Cartes d'une main : légèrement chevauchées */
+.hcards { display: flex; min-height: 90px; }
+.cw { position: relative; width: 64px; height: 90px; flex: none; font-size: 22px; }
+.cw + .cw { margin-left: -38px; }
+.cw.pending { visibility: hidden; }
+.bjseat.hero .cw { width: 76px; height: 106px; font-size: 26px; }
+.bjseat.hero .cw + .cw { margin-left: -46px; }
+#dealer .cw + .cw { margin-left: -30px; }
+.hands.multi .cw { width: 54px; height: 76px; }
+.hands.multi .cw + .cw { margin-left: -34px; }
+
+/* Total de la main */
+.htot { min-width: 44px; height: 26px; padding: 0 10px; border-radius: 999px; display: grid; place-items: center; font-weight: 800; font-size: 15px;
+  background: #0d0f14ee; color: #f3ead2; box-shadow: 0 3px 10px #000a; opacity: 0; transition: opacity .2s; font-variant-numeric: tabular-nums; }
+.htot.show { opacity: 1; }
+.htot.bust { background: #a33a3f; color: #fff; }
+.htot.bj { background: linear-gradient(#e7c65a, #b38a2a); color: #1a1405; }
+
+/* Sièges : ancrés sur le centre du cercle de mise */
+.bjseat { position: absolute; width: 0; height: 0; z-index: 3; }
+.bjseat .hands { position: absolute; left: 0; bottom: -30px; transform: translateX(-50%); display: flex; gap: 16px; align-items: flex-end; }
+.hand { display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; border-radius: 14px; padding: 4px; transition: background .2s, box-shadow .2s; }
+.hand.active { background: #f2c14e1c; box-shadow: 0 0 0 2px #f2c14e88; }
+.hbet { position: relative; width: 60px; height: 60px; border-radius: 50%; border: 2px solid #f2c94c55; display: grid; place-items: center; background: #00000022; }
+.hbet .chips { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); }
+.hbet span { position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 700; color: #f3ead2;
+  background: #0d0f14ee; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.hbet span:empty { display: none; }
+.hres { position: absolute; left: 50%; top: 30px; transform: translate(-50%, -6px) scale(.9); padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 14px;
+  white-space: nowrap; opacity: 0; transition: opacity .25s, transform .25s; z-index: 6; box-shadow: 0 4px 12px #000a; pointer-events: none; }
+.hres.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.hres.win { background: #3d7f5c; color: #fff; } .hres.lose { background: #a33a3f; color: #fff; }
+.hres.push { background: #4a4e58; color: #fff; } .hres.bj { background: linear-gradient(#e7c65a, #b38a2a); color: #1a1405; }
+
+.bjseat .plate { position: absolute; left: 0; top: 40px; transform: translateX(-50%); min-width: 150px; white-space: nowrap; }
+.bjseat.turn .plate { box-shadow: 0 0 0 4px var(--pc), 0 0 34px var(--pc); animation: pulse2 1.1s ease-in-out infinite; }
+.bjseat.out { opacity: .5; filter: grayscale(1); }
+.bjseat .badge { top: -140px; left: 0; }
+
+/* Compte Hi-Lo (Difficile) */
+#countBox { position: absolute; left: 1124px; top: 250px; width: 136px; padding: 10px 12px; border-radius: 10px; z-index: 6;
+  background: linear-gradient(#15181ef5, #0d0f13f5); box-shadow: 0 10px 26px #000c, 0 0 0 1px #f2c94c33; display: flex; flex-direction: column; gap: 6px; }
+#countBox div { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+#countBox span { font-size: 11px; color: #a9a397; }
+#countBox b { font-size: 18px; color: #ffe08a; font-variant-numeric: tabular-nums; }
+
+/* Barres d'action : mise, assurance, jeu */
+#betbar, #insbar { position: absolute; right: 10px; bottom: 12px; width: 330px; padding: 12px; border-radius: 10px; z-index: 10;
+  background: linear-gradient(#15181ef5, #0d0f13f5); box-shadow: 0 18px 40px #000d, inset 0 1px 0 #ffffff0d, 0 0 0 1px #f2c94c26;
+  display: flex; flex-direction: column; gap: 10px; animation: rise .25s ease-out; }
+.bb-top { display: flex; justify-content: space-between; align-items: baseline; }
+.bb-top span { color: #a9a397; font-size: 14px; }
+.bb-top b { font-size: 26px; color: #ffe08a; font-variant-numeric: tabular-nums; }
+#betInfo, #insInfo { font-size: 13px; color: #cfc9bc; }
+#betInfo b, #insInfo b { color: #ffe08a; }
+#betChips { display: flex; justify-content: space-between; }
+.chipbtn { width: 62px; height: 62px; border-radius: 50%; border: 0; position: relative; color: #fff; font-weight: 800; font-size: 15px;
+  background: repeating-conic-gradient(var(--c) 0 30deg, #f3efe4 30deg 45deg); box-shadow: 0 4px 0 #0008, 0 8px 16px #0008; transition: transform .1s; }
+.chipbtn span { position: absolute; inset: 9px; border-radius: 50%; background: var(--c); display: grid; place-items: center; box-shadow: inset 0 0 0 2px #ffffff88; text-shadow: 0 1px 2px #0008; }
+.chipbtn:hover { transform: translateY(-3px); } .chipbtn:active { transform: translateY(2px); }
+.bb-row { display: flex; gap: 8px; }
+.mini-btn { flex: 1; border: 0; border-radius: 8px; padding: 7px 8px; font-weight: 700; font-size: 13px; color: #e8e4da; background: #ffffff14; }
+.mini-btn:hover { background: #ffffff22; }
+.act.deal { background: linear-gradient(#cdb06a, #a8873f); color: #15120c; padding: 12px 4px; font-size: 16px; }
+.act.split { background: linear-gradient(#6a5a9c, #4f4279); }
+.act.surr { background: linear-gradient(#7a4a4a, #5a3434); }
+#actionbar .ab-main + .ab-main { margin-top: 8px; }
+#actionbar .ab-main .act { font-size: 14px; }
+.ab-hint { display: flex; align-items: center; gap: 10px; margin-top: 8px; min-height: 0; }
+.ab-hint .mini-btn { flex: none; }
+#hintTxt { font-size: 14px; font-weight: 700; color: #ffe08a; }
+
+/* Menu : nombre de joueurs */
+.np-label { margin: 14px 0 8px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #a9a397; }
+.levels.nplayers button b { font-size: 22px; }
+.opps .solo { color: #a9a397; font-style: italic; }
+.modal-card .logo { width: 330px; max-width: 80%; }
+
+/* Coach : ligne d'espérance */
+.dec .evs { margin-top: 6px; font-size: 12.5px; color: #b9b3a6; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ev { padding: 1px 8px; border-radius: 999px; background: #ffffff10; white-space: nowrap; }
+.ev.best { background: #3d7f5c; color: #fff; }
+.ev.mine { background: #a33a3f; color: #fff; }
+
+/* =====================================================================
+   Version « cute » : cartes rondes, couleurs bonbon, rebonds partout
+   ===================================================================== */
+:root { --cute-font: Fredoka, 'Baloo 2', 'Segoe UI', sans-serif; --mint: #4cc38a; --coral: #f0657a; --lav: #8f8fc0; }
+
+/* Cartes : coins très arrondis, ombre chaude */
+.card { border-radius: 13%/9.5%; background: #fffaf2; box-shadow: 0 5px 12px #0006; }
+.cw { transition: translate .25s; }
+.hand.active .cw:hover { translate: 0 -6px; }
+/* Dos : bonbon framboise à pois, cœur au centre */
+.card.back { background: #fff6ea; box-shadow: 0 5px 12px #0006; }
+.card.back::before { inset: 6%; border-radius: 11%/8%;
+  background:
+    radial-gradient(circle, #ffffff3d 22%, transparent 25%) 0 0 / 9px 9px,
+    radial-gradient(circle, #ffffff22 22%, transparent 25%) 4.5px 4.5px / 9px 9px,
+    linear-gradient(160deg, #e2546c, #a52a4a);
+  box-shadow: inset 0 0 0 2px #fff6ea, inset 0 0 0 3.5px #e2546c88; }
+.card.back::after { content: '♥'; width: 1.45em; height: 1.45em; border-radius: 50%; display: grid; place-items: center;
+  background: #fff6ea; color: #e2435c; font-size: .75em; box-shadow: 0 2px 4px #0003; transform: translate(-50%, -50%); }
+.ghost { filter: drop-shadow(0 14px 14px #0005); }
+.card.flip { animation: flipCute .55s cubic-bezier(.34,1.56,.64,1); }
+@keyframes flipCute { 0% { transform: rotateY(90deg) scale(1.15); } 60% { transform: rotateY(-12deg) scale(1.04); } 100% { transform: none; } }
+
+/* Totaux et résultats : pastilles rondes qui rebondissent */
+.htot, .hres, .hbet span, .bb-top b, #countBox b, .act, .mini-btn, .chipbtn, #btnNext, .levels button b { font-family: var(--cute-font); }
+.htot { font-weight: 600; font-size: 16px; background: linear-gradient(#3a3d5c, #26283d); border: 2px solid #ffffff22; }
+.htot.bust { background: linear-gradient(#f57d8f, #d84a62); }
+.htot.bj { background: linear-gradient(#ffe48a, #f2b93b); }
+.bump { animation: bump .42s cubic-bezier(.34,1.56,.64,1); }
+@keyframes bump { 0% { transform: scale(1); } 35% { transform: scale(1.28) rotate(-3deg); } 100% { transform: scale(1); } }
+.hres { font-weight: 600; font-size: 15px; padding: 5px 14px; border: 2px solid #ffffff44; }
+.hres.show { animation: resPop .6s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes resPop { 0% { transform: translate(-50%, 10px) scale(.3) rotate(-8deg); opacity: 0; } 100% { transform: translate(-50%, 0) scale(1); opacity: 1; } }
+.hres.win { background: linear-gradient(#6bd6a2, var(--mint)); }
+.hres.lose { background: linear-gradient(#f78a9a, var(--coral)); }
+.hres.push { background: linear-gradient(#a9a9d6, var(--lav)); }
+.hres.bj { background: linear-gradient(#ffe48a, #f2b93b); animation: resPop .6s cubic-bezier(.34,1.56,.64,1) both, bjGlow 1.2s ease-in-out .6s infinite; }
+@keyframes bjGlow { 50% { box-shadow: 0 0 0 4px #ffe08a55, 0 0 22px #ffd04a; } }
+
+/* Main active : halo doux qui respire */
+.hand.active { background: #ffe08a14; box-shadow: 0 0 0 2px #ffe08a99; animation: handGlow 1.4s ease-in-out infinite; }
+@keyframes handGlow { 50% { box-shadow: 0 0 0 3px #ffe08acc, 0 0 22px #ffe08a55; } }
+.hbet { border: 2px dashed #e7cf8f66; background: radial-gradient(#ffffff0d, #00000026); }
+
+/* Jetons volants, onde d'atterrissage, étincelles */
+.chipfly { filter: drop-shadow(0 6px 5px #0006); will-change: transform; }
+.popring { position: absolute; width: 56px; height: 56px; border-radius: 50%; border: 3px solid var(--c); z-index: 34; pointer-events: none; }
+.sparkle { position: absolute; z-index: 36; pointer-events: none; font-size: 16px; line-height: 1; text-shadow: 0 0 6px currentColor; }
+
+/* Boutons : arrondis, rebond au survol et au clic */
+.act, .mini-btn { border-radius: 999px; transition: transform .25s cubic-bezier(.34,1.56,.64,1), filter .2s; }
+.act:not(:disabled):hover, .mini-btn:hover { transform: translateY(-3px) scale(1.03); filter: brightness(1.08); }
+.act:not(:disabled):active, .mini-btn:active { transform: translateY(1px) scale(.96); }
+.chipbtn { transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+.chipbtn:hover { transform: translateY(-5px) rotate(-12deg) scale(1.06); }
+.chipbtn:active { transform: translateY(1px) scale(.92); }
+#betbar, #insbar, #actionbar { border-radius: 22px; animation: barIn .45s cubic-bezier(.34,1.56,.64,1); }
+@keyframes barIn { from { opacity: 0; transform: translateY(24px) scale(.94); } }
+#countBox { border-radius: 18px; }
+#bubble { border-radius: 18px !important; }
+#bubble.show { animation: bubblePop .4s cubic-bezier(.34,1.56,.64,1); }
+@keyframes bubblePop { from { scale: .6; opacity: 0; } }
+.levels button { border-radius: 16px; transition: transform .25s cubic-bezier(.34,1.56,.64,1), background .2s; }
+.levels button:hover { transform: translateY(-3px) scale(1.03); }
+.modal-card .logo { animation: logoFloat 3.2s ease-in-out infinite; }
+@keyframes logoFloat { 50% { transform: translateY(-6px) rotate(-1deg); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* =====================================================================
+   Plus jaune : accents dorés plus vifs, bouton Distribuer jaune franc
+   ===================================================================== */
+:root { --gold: #f5c542; }
+.act.deal, .big { background: linear-gradient(#ffe066, #f5b915); color: #2a1c00; box-shadow: 0 4px 0 #b9850c, 0 10px 22px #000a; }
+.act.deal:not(:disabled):hover, .big:hover { filter: brightness(1.07); box-shadow: 0 4px 0 #b9850c, 0 10px 22px #000a, 0 0 0 6px #ffd84a2e; }
+.act.deal:disabled { filter: saturate(.4) brightness(.7); }
+.levels button.on { background: #f5c5422a; }
+#betbar, #insbar, #actionbar, #countBox { box-shadow: 0 18px 40px #000d, inset 0 1px 0 #ffffff12, 0 0 0 1.5px #f5c54255; }
+.htot { border-color: #f5c54255; }
+
+/* =====================================================================
+   Décor : lounge art déco (différent du club de Poker Coaching)
+   ===================================================================== */
+/* Murs : papier peint à éventails art déco sur bleu canard, cimaise en laiton */
+body::before { height: 39%;
+  background:
+    linear-gradient(transparent calc(100% - 7px), #b07c22 calc(100% - 7px), #ffd970 calc(100% - 4px), #7a5512),
+    radial-gradient(circle at 50% 100%, transparent 0 12px, #f2c94c2e 12px 13.5px, transparent 13.5px 19px, #f2c94c24 19px 20.5px, transparent 20.5px 26px, #f2c94c1c 26px 27.5px, transparent 27.5px) 0 0 / 56px 28px,
+    radial-gradient(circle at 50% 100%, transparent 0 12px, #f2c94c2e 12px 13.5px, transparent 13.5px 19px, #f2c94c24 19px 20.5px, transparent 20.5px 26px, #f2c94c1c 26px 27.5px, transparent 27.5px) 28px 14px / 56px 28px,
+    linear-gradient(#0f3036, #154149 70%, #0d2a2f); }
+/* Sol : parquet sombre en chevrons, lumière chaude au centre */
+body { background:
+    radial-gradient(ellipse 60% 55% at 50% 52%, #ffcf6a2a 0%, transparent 72%),
+    radial-gradient(ellipse at 50% 50%, transparent 40%, #000000b0 100%),
+    repeating-linear-gradient(45deg, #00000030 0 2px, transparent 2px 26px),
+    repeating-linear-gradient(-45deg, #ffffff07 0 2px, transparent 2px 26px),
+    linear-gradient(#3a2416, #2a190f); background-attachment: fixed; }
+.sconce, .neon, .poster, .bass { display: none; }
+
+/* Table : feutre bleu paon, rail en cuir caramel, liseré laiton */
+.table { background: radial-gradient(ellipse at 50% 0%, #ffffff22 0%, transparent 45%), linear-gradient(160deg, #8a4a22, #5a2e14 55%, #3a1c0c); }
+.rail-stitch { border-color: #ffd97055; }
+.trim { background: linear-gradient(135deg, #ffe28a, #d9a332 40%, #fff0b0 60%, #b07c22); }
+.felt { background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 60% 65% at 50% 40%, #23858a 0%, #17666c 45%, #0e4549 80%, #082b2e 100%);
+  box-shadow: inset 0 0 80px #000b, inset 0 6px 16px #0009; }
+.felt-line { border: 2px dashed #ffd97040; }
+.felt-arc text { fill: #ffd97050; }
+.light { background: radial-gradient(ellipse 35% 45% at 28% 30%, #fff1c22a 0%, transparent 70%), radial-gradient(ellipse 35% 45% at 72% 30%, #fff1c22a 0%, transparent 70%); }
+
+/* Suspensions art déco au-dessus de la table, qui se balancent doucement */
+.pendant { position: absolute; top: -40px; width: 0; transform-origin: 0 0; animation: sway 6s ease-in-out infinite; z-index: 1; }
+.pendant.p1 { left: 330px; } .pendant.p2 { left: 950px; animation-delay: -3s; }
+.pendant .cord { position: absolute; left: -1px; top: 0; width: 2px; height: 70px; background: #1a1206; }
+.pendant .shade { position: absolute; left: -38px; top: 68px; width: 76px; height: 34px; border-radius: 40px 40px 6px 6px;
+  background: repeating-linear-gradient(90deg, #00000022 0 2px, transparent 2px 10px), linear-gradient(#ffe28a, #c9952e 60%, #8a5d16);
+  box-shadow: 0 6px 0 -2px #fff6c8, 0 10px 30px 6px #ffd97055; }
+.pendant .shade::after { content: ''; position: absolute; left: 50%; top: 100%; width: 26px; height: 10px; transform: translateX(-50%); border-radius: 0 0 14px 14px; background: #fff6c8; box-shadow: 0 0 18px 6px #ffe7a0; }
+.pendant .beam { position: absolute; left: -150px; top: 100px; width: 300px; height: 380px; pointer-events: none; mix-blend-mode: screen;
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); background: linear-gradient(#ffe7a033, #ffe7a00d 60%, transparent); filter: blur(4px); }
+@keyframes sway { 0%, 100% { transform: rotate(1.2deg); } 50% { transform: rotate(-1.2deg); } }
+
+/* Néon jaune et turquoise, étoile qui scintille */
+.neon2 { position: absolute; left: 990px; top: 14px; width: 250px; text-align: center; transform: rotate(-3deg); }
+.n2-main { font: 50px/1 'Yellowtail', 'Brush Script MT', cursive; color: #fff3c4;
+  text-shadow: 0 0 4px #ffd84a, 0 0 12px #ffc23d, 0 0 28px #ffb02eb0, 0 0 60px #ffb02e60; animation: neon 9s infinite; }
+.n2-main .star { display: inline-block; margin-right: 6px; font-size: 26px; vertical-align: 12px; color: #d9fffb;
+  text-shadow: 0 0 6px #4fe0d2, 0 0 16px #4fe0d2; animation: twinkle 1.6s ease-in-out infinite; }
+.n2-sub { margin-top: 4px; font: 600 11px 'Inter', sans-serif; letter-spacing: 4px; color: #d9fffb; text-shadow: 0 0 4px #4fe0d2, 0 0 12px #4fe0d2a0; }
+@keyframes twinkle { 50% { transform: scale(.7) rotate(25deg); opacity: .6; } }
+
+/* Disques d'or encadrés */
+.records { position: absolute; left: 1132px; top: 112px; width: 130px; height: 130px; }
+.frame { position: absolute; width: 62px; height: 62px; padding: 6px; background: #f6edd6; border: 4px solid #c9952e; box-shadow: 0 8px 16px #000a; }
+.frame.f1 { left: 0; top: 0; transform: rotate(-4deg); } .frame.f2 { left: 60px; top: 14px; transform: rotate(5deg); }
+.vinyl { display: block; width: 100%; height: 100%; border-radius: 50%;
+  background: radial-gradient(circle, #222 0 7%, var(--l) 7.5% 26%, #ffd970 26.5% 28%, transparent 28.5%), repeating-radial-gradient(circle, #e8b64a 0 1px, #c9952e 1px 3px);
+  box-shadow: inset 0 0 0 1px #7a5512; animation: spin 8s linear infinite; }
+.frame.f2 .vinyl { animation-duration: 11s; }
+.plaque { position: absolute; left: 20px; top: 92px; padding: 2px 8px; font: 600 9px 'Inter', sans-serif; letter-spacing: 1.5px; text-transform: uppercase;
+  color: #2a1c00; background: linear-gradient(#ffe28a, #c9952e); border-radius: 3px; box-shadow: 0 3px 6px #0008; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Gramophone */
+.gramo { position: absolute; left: 22px; top: 380px; width: 150px; height: 216px; transform: rotate(-4deg); filter: drop-shadow(0 16px 16px #000b); }
+
+/* Poussière dorée qui flotte dans la lumière */
+.motes { position: absolute; inset: 0; opacity: .55; animation: motes 26s linear infinite;
+  background:
+    radial-gradient(circle, #ffe7a0 0 1.2px, transparent 2px) 0 0 / 180px 160px,
+    radial-gradient(circle, #ffe7a0aa 0 1px, transparent 1.6px) 60px 90px / 240px 210px,
+    radial-gradient(circle, #fff 0 .8px, transparent 1.4px) 120px 30px / 300px 260px; }
+@keyframes motes { from { background-position: 0 0, 60px 90px, 120px 30px; } to { background-position: 40px -160px, 20px -120px, 160px -230px; } }
+
+/* Objets sur la table : bougie (flamme qui vacille) et martini */
+.candle { position: absolute; z-index: 4; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle, #fff6e0 0 35%, #e8b64a 40%, #8a5d16 75%); box-shadow: 0 0 0 3px #c9952e, 0 6px 10px #000a, 0 0 40px 14px #ffcf6a40; }
+.candle i { position: absolute; left: 50%; top: 50%; width: 10px; height: 14px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; transform: translate(-50%, -70%);
+  background: radial-gradient(circle at 50% 70%, #fff 0 25%, #ffd84a 45%, #ff8a2a 80%); box-shadow: 0 0 12px 4px #ffcf6a; animation: flame .18s ease-in-out infinite alternate; }
+@keyframes flame { to { transform: translate(-50%, -74%) scale(.9, 1.08) rotate(3deg); } }
+.martini { position: absolute; z-index: 4; width: 36px; height: 36px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 38%, #ffffff88 0 10%, transparent 14%), radial-gradient(circle, #eef8ff 0 52%, #bfe0ee 55% 70%, #ffffff55 72%);
+  box-shadow: 0 0 0 2px #ffffff60, 0 6px 10px #000a; }
+.martini::after { content: ''; position: absolute; left: 13px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #b5d36a, #5e7a1e); box-shadow: 0 0 0 1px #3d5212; }
+.martini::before { content: ''; position: absolute; left: 17px; top: -10px; width: 2px; height: 26px; background: #ff6b9a; transform: rotate(35deg); border-radius: 2px; }
+
+/* =====================================================================
+   Menu d'entrée : même jaune vif que le bouton « Manche suivante »
+   ===================================================================== */
+.modal-card { background: linear-gradient(#211c12, #14110b); box-shadow: 0 30px 80px #000, 0 0 0 2px #ffd84a66, 0 0 60px #ffd84a1f; }
+.modal-card .sub { color: #e9dfc4; }
+.modal-card .sub span { color: #ffd84a; font-weight: 800; }
+.np-label { color: #ffd84a; font-weight: 700; }
+.levels button { background: #ffd84a0f; border: 1.5px solid #ffd84a40; }
+.levels button b { color: #ffe9a0; }
+.levels button i { color: #ffd84a; opacity: 1; }
+.levels button:hover { background: #ffd84a22; border-color: #ffd84a99; }
+.levels button.on { background: linear-gradient(#ffd84a, #f2b31c); border-color: transparent; box-shadow: 0 5px 0 #a8770c, 0 10px 22px #000a; }
+.levels button.on b, .levels button.on span, .levels button.on i { color: #1a1405; }
+.opps > div { background: #ffd84a12; box-shadow: inset 0 0 0 1px #ffd84a33; }
+.opps b { color: #ffe9a0; }
+.modal-card .hint kbd { color: #ffd84a; opacity: .9; }
+.big:not(.alt) { background: linear-gradient(#ffd84a, #f2b31c); color: #1a1405; font-weight: 800; box-shadow: 0 5px 0 #a8770c, 0 12px 26px #000c; }
+#startBtn { animation: nextGlow 1.8s ease-in-out infinite; }
+
+/* Portraits des joueurs : plein cadre, couleurs de peau non altérées */
+.avatar svg, .mini-av svg { width: 100%; height: 100%; margin: 0; }
+.avatar, .mini-av { filter: none; }
